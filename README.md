@@ -1,0 +1,27 @@
+# Raswanti Billing
+
+A simple, password-free counter billing app for Raswanti Ice Cream & Fast Food.
+
+## Use it
+
+For photo scanning, serve this folder over local HTTP instead of opening the file directly. In PowerShell, run `py -m http.server 4173 --bind 127.0.0.1` from the app folder, then open `http://127.0.0.1:4173/`.
+
+With the server running, open `http://127.0.0.1:4173/` in a modern browser on desktop, tablet, or phone. On phones, the logo and navigation stay in a horizontal bar at the top, including **Orders** for direct access to Running Orders. Android system Back and the top-left Back button close the current dialog first, then return to the previous app screen. Products appear before the cart and the payment button stays reachable while scrolling. The running-order editor uses the full screen; tables scroll horizontally and the order summary and actions are below the menu. Use the editor's header **Back** button or drag the floating round button anywhere on screen and tap it to return to Running Orders. Bills can be permanently deleted from history after confirmation; deleted bills are removed from report totals too. Choose products to build a bill, adjust quantities or discount, set GST if needed, and take payment. Use **View Running Orders** for dine-in, takeaway, and delivery orders. Each dine-in table has its own saved order; selecting another table saves the current table and loads only the selected table's items. **Print KOT** sends only new or changed quantities to the kitchen, while **Bill** or **Bill & Print** completes that table's bill. **Save order** leaves it open. **Items** maintains the menu.
+
+Printing uses the device's normal print dialog so the printer driver or Android print service controls paper width and printer selection. Pair the Bluetooth printer and install/enable its driver or print service first; Bluetooth pairing alone does not make every printer available to a browser. In the print dialog, choose the thermal printer and its 58mm or 80mm roll setting.
+
+Use **Scan / upload menu** from Products, or the menu setup shortcuts in Running Orders. Photo scanning recognizes English and Hindi text on this device using the bundled OCR runtime and language data; photos are not sent to a service. Check the editable preview before importing. A matching product name updates that product, while new names are added. CSV files can use `name,category,price` columns; **Download CSV template** provides an example, and malformed or duplicate rows are reported. Photo scanning needs the app served from a local HTTP server because browsers restrict OCR workers when opening `index.html` directly as a `file://` page.
+
+## Your data
+
+Products, customers and loyalty discounts, GST rate, completed bills, running orders (including KOT history), and table setup are stored in this browser on this device. There is no account, server, or cloud sync. **Export backup** downloads these records as JSON; keep the file somewhere safe. Clearing browser data or switching browsers/devices can remove or hide your saved data.
+
+GST is optional and defaults to 0%. Confirm the rate and tax treatment that apply to your business before using GST figures on customer bills.
+
+## GitHub and deployment
+
+`npm run check` validates JavaScript syntax and verifies the local files required by the app and OCR. GitHub Actions runs this check on pushes and pull requests to `main`. The **Deploy GitHub Pages** workflow is manual: set the repository's Pages build source to **GitHub Actions**, then run that workflow from the Actions tab. It publishes only the app files and bundled assets. A private source repository does not make a Pages website private; site access and Pages availability depend on the GitHub plan. No site is published automatically by this repository.
+
+## Important production limitation
+
+This is a static, single-browser app: products, bills, customers, and orders remain in that browser's local storage. There is no sign-in, server-side database, multi-device synchronization, or remote access control. Deploying the static site does not provide a shared or protected POS for multiple staff/devices. Keep regular JSON backups. A multi-user hosted production system needs a trusted backend, authentication, and shared persistent storage before it is used for real business records.
