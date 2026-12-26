@@ -1,6 +1,6 @@
 "use strict";
 
-const CACHE = "raswanti-billing-v20261226r";
+const CACHE = "raswanti-billing-v20261226s";
 const CORE_FILES = [
   "./",
   "./index.html",

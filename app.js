@@ -269,6 +269,11 @@ function showNotice(message) {
   elements.notice.hidden = false;
 }
 
+function setSyncStatus(message) {
+  const status = $("#syncStatus");
+  if (status) status.textContent = message;
+}
+
 function save(key, value) {
   if (storageReadFailed) {
     showNotice("Saving is paused because existing browser data could not be read. Export or recover that data before continuing.");
@@ -314,7 +319,10 @@ function saveBatch(entries) {
 }
 
 async function saveToSupabase(entries) {
-  if (!raswantiSupabase) return;
+  if (!raswantiSupabase) {
+    setSyncStatus("Saved on this device");
+    return;
+  }
   try {
     const rows = entries.map(({ key, value }) => ({
       key,
@@ -323,7 +331,9 @@ async function saveToSupabase(entries) {
     }));
     const { error } = await raswantiSupabase.from("raswanti_app_state").upsert(rows, { onConflict: "key" });
     if (error) throw error;
+    setSyncStatus("Cloud sync active");
   } catch (error) {
+    setSyncStatus("Cloud sync unavailable");
     console.error("Could not sync billing data to Supabase:", error);
     showNotice("Saved on this device, but cloud sync failed. Check the internet connection and Supabase setup.");
   }
@@ -344,6 +354,7 @@ const remoteStateKeys = [
 
 async function syncSupabaseToApp() {
   if (!raswantiSupabase) {
+    setSyncStatus("Saved on this device");
     showNotice("Supabase client could not load. Data will remain available in browser storage.");
     return;
   }
@@ -353,6 +364,7 @@ async function syncSupabaseToApp() {
       .select("key,value")
       .in("key", remoteStateKeys);
     if (error) throw error;
+    setSyncStatus("Cloud sync active");
 
     const { data: resetData, error: resetError } = await raswantiSupabase
       .from("raswanti_app_state")
@@ -398,6 +410,7 @@ async function syncSupabaseToApp() {
     tableNumbers = readTableNumbers();
     taxRate = readTaxRate();
   } catch (error) {
+    setSyncStatus("Cloud sync unavailable");
     console.error("Could not load billing data from Supabase:", error);
     showNotice("Using browser data because cloud sync could not connect. Complete Supabase setup, then refresh.");
   }

@@ -14,14 +14,14 @@ Use **Scan / upload menu** from Products, or the menu setup shortcuts in Running
 
 ## Your data
 
-Products, customers and loyalty discounts, GST rate, completed bills, running orders (including KOT history), and table setup are stored in this browser on this device. There is no account, server, or cloud sync. **Export backup** downloads these records as JSON; keep the file somewhere safe. Clearing browser data or switching browsers/devices can remove or hide your saved data.
+Products, customers and loyalty discounts, GST rate, completed bills, running orders (including KOT history), and table setup are synced to the shared Supabase database and also cached in the browser. **No staff sign-in is enabled.** Anyone who knows the public site address can read or change shared records; do not store confidential customer information unless access controls are added. **Export backup** downloads browser records as JSON; keep the file somewhere safe.
 
 GST is optional and defaults to 0%. Confirm the rate and tax treatment that apply to your business before using GST figures on customer bills.
 
 ## GitHub and deployment
 
-`npm run check` validates JavaScript syntax and verifies the local files required by the app and OCR. GitHub Actions runs this check on pushes and pull requests to `main` in the private [source repository](https://github.com/zoro99863-svg/raswanti-billing). The separate public [site repository](https://github.com/zoro99863-svg/raswanti-billing-site) contains the static app files for Vercel. Connect that repository to a Vercel project with the project root set to `/`; pushes to `main` then create deployments. To publish source changes, mirror `index.html`, `app.js`, `styles.css`, and `assets/` to the site repository and push there. The site code, logo, and OCR assets are public even though the source repository is private.
+`npm run check` validates JavaScript syntax and verifies the local files required by the app and OCR. GitHub Actions runs this check on pushes and pull requests to `main` in the public [source repository](https://github.com/zoro99863-svg/raswanti-billing). The separate public [site repository](https://github.com/zoro99863-svg/raswanti-billing-site) contains the static app files for Vercel. Connect that repository to the Vercel project with the project root set to `/`; pushes to `main` then create deployments. The app source, logo, menu, QR image, and OCR assets are public.
 
 ## Important production limitation
 
-This is a static, single-browser app: products, bills, customers, and orders remain in that browser's local storage. There is no sign-in, server-side database, multi-device synchronization, or remote access control. Deploying the static site does not provide a shared or protected POS for multiple staff/devices. Keep regular JSON backups. A multi-user hosted production system needs a trusted backend, authentication, and shared persistent storage before it is used for real business records.
+This is a static app with shared Supabase storage and no staff sign-in. Cloud access is public and is not suitable for confidential business records. Local browser storage is a fallback, not a complete offline-sync queue. Keep regular JSON backups. A protected multi-user POS needs authenticated access and server-side authorization.
