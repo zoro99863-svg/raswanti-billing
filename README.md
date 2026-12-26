@@ -20,7 +20,7 @@ GST is optional and defaults to 0%. Confirm the rate and tax treatment that appl
 
 ## GitHub and deployment
 
-`npm run check` validates JavaScript syntax and verifies the local files required by the app and OCR. GitHub Actions runs this check on pushes and pull requests to `main` in the private [source repository](https://github.com/zoro99863-svg/raswanti-billing). The separate public [site repository](https://github.com/zoro99863-svg/raswanti-billing-site) contains the static app files and deploys them to GitHub Pages on pushes to `main`. To publish source changes, mirror `index.html`, `app.js`, `styles.css`, and `assets/` to the site repository and push there. The site code, logo, and OCR assets are public even though the source repository is private.
+`npm run check` validates JavaScript syntax and verifies the local files required by the app and OCR. GitHub Actions runs this check on pushes and pull requests to `main` in the private [source repository](https://github.com/zoro99863-svg/raswanti-billing). The separate public [site repository](https://github.com/zoro99863-svg/raswanti-billing-site) contains the static app files for Vercel. Connect that repository to a Vercel project with the project root set to `/`; pushes to `main` then create deployments. To publish source changes, mirror `index.html`, `app.js`, `styles.css`, and `assets/` to the site repository and push there. The site code, logo, and OCR assets are public even though the source repository is private.
 
 ## Important production limitation
 
