@@ -22,6 +22,20 @@ GST is optional and defaults to 0%. Confirm the rate and tax treatment that appl
 
 `npm run check` validates JavaScript syntax and verifies the local files required by the app and OCR. GitHub Actions runs this check on pushes and pull requests to `main` in the public [source repository](https://github.com/zoro99863-svg/raswanti-billing). The separate public [site repository](https://github.com/zoro99863-svg/raswanti-billing-site) contains the static app files for Vercel. Connect that repository to the Vercel project with the project root set to `/`; pushes to `main` then create deployments. The app source, logo, menu, QR image, and OCR assets are public.
 
+## Android APK
+
+The Android build wraps the complete static app in a native WebView shell using Capacitor. Pushes to `main` and manual `Build Android APK` workflow runs build and publish `app-debug.apk` to the latest Android release.
+
+To build locally on Windows, install Node.js 20+, Android Studio, and the Android SDK, then run:
+
+```powershell
+npm install
+npx cap add android
+npm run android:build
+```
+
+The debug APK will be written to `android/app/build/outputs/apk/debug/app-debug.apk`.
+
 ## Important production limitation
 
 This is a static app with shared Supabase storage and no staff sign-in. Cloud access is public and is not suitable for confidential business records. Local browser storage is a fallback, not a complete offline-sync queue. Keep regular JSON backups. A protected multi-user POS needs authenticated access and server-side authorization.
