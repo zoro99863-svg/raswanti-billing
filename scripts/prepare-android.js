@@ -2,6 +2,7 @@
 
 const fs = require("node:fs");
 const path = require("node:path");
+const esbuild = require("esbuild");
 
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "dist");
@@ -9,6 +10,7 @@ const entries = [
   "index.html",
   "styles.css",
   "app.js",
+  "thermal-print.js",
   "manifest.webmanifest",
   "sw.js",
   "supabase.sql",
@@ -23,5 +25,25 @@ for (const entry of entries) {
   const destination = path.join(output, entry);
   fs.cpSync(source, destination, { recursive: true });
 }
+
+esbuild.buildSync({
+  entryPoints: [path.join(root, "scripts", "android-printer-bridge.js")],
+  bundle: true,
+  format: "iife",
+  platform: "browser",
+  target: "es2020",
+  outfile: path.join(output, "printer-bridge.js"),
+});
+
+const androidIndexPath = path.join(output, "index.html");
+const androidHtml = fs.readFileSync(androidIndexPath, "utf8");
+const appScriptPattern = /(\s*<script src="app\.js[^"]*" defer><\/script>)/;
+if (!appScriptPattern.test(androidHtml)) {
+  throw new Error("Could not find the app.js script tag to install the Android printer bridge.");
+}
+fs.writeFileSync(
+  androidIndexPath,
+  androidHtml.replace(appScriptPattern, '\n    <script src="printer-bridge.js" defer></script>$1'),
+);
 
 console.log("Prepared Android web assets in dist.");

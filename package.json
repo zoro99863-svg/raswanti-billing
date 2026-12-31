@@ -3,18 +3,23 @@
   "version": "1.0.0",
   "private": true,
   "description": "Offline-first billing and running orders for Raswanti Ice Cream and Fast Food",
+  "engines": {
+    "node": ">=22"
+  },
   "scripts": {
-    "check": "node --check app.js && node scripts/check-static-site.js",
+    "check": "node --check app.js && node --check thermal-print.js && node scripts/check-static-site.js && node scripts/check-thermal-print.js",
     "android:prepare": "node scripts/prepare-android.js",
     "android:sync": "npm run android:prepare && npx cap sync android",
     "android:build": "npm run android:sync && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
+    "@devlas/capacitor-thermal-printer": "0.9.0",
     "@capacitor/android": "8.0.0",
     "@capacitor/core": "8.0.0"
   },
   "devDependencies": {
     "@capacitor/cli": "8.0.0",
+    "esbuild": "0.25.12",
     "@tesseract.js-data/eng": "1.0.0",
     "@tesseract.js-data/hin": "1.0.0",
     "tesseract.js": "7.0.0"

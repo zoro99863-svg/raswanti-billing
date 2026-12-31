@@ -7,6 +7,7 @@ const root = path.resolve(__dirname, "..");
 const indexPath = path.join(root, "index.html");
 const requiredFiles = [
   "app.js",
+  "thermal-print.js",
   "styles.css",
   "assets/raswanti-logo.jpeg",
   "manifest.webmanifest",
