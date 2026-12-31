@@ -8,6 +8,11 @@
     const context = canvas.getContext("2d");
     if (!context) throw new Error("Canvas printing is not available on this device.");
 
+    function graphemes(text) {
+      if (typeof Intl.Segmenter !== "function") return Array.from(text);
+      return Array.from(new Intl.Segmenter(undefined, { granularity: "grapheme" }).segment(text), (part) => part.segment);
+    }
+
     function addLine(text, options = {}) {
       const size = options.size || 22;
       const height = options.height || size + 8;
@@ -16,7 +21,7 @@
       const content = String(text == null ? "" : text);
       let current = "";
       const wrapped = [];
-      for (const character of Array.from(content)) {
+      for (const character of graphemes(content)) {
         const next = current + character;
         if (current && context.measureText(next).width > printableWidth) {
           wrapped.push(current);
@@ -37,7 +42,7 @@
       const leftWidth = printableWidth - rightWidth - 12;
       let current = "";
       const wrapped = [];
-      for (const character of Array.from(String(label == null ? "" : label))) {
+      for (const character of graphemes(String(label == null ? "" : label))) {
         const next = current + character;
         if (current && context.measureText(next).width > leftWidth) {
           wrapped.push(current);
@@ -102,7 +107,7 @@
   }
 
   function formatMoney(amount) {
-    return `Rs. ${Number(amount || 0).toFixed(2)}`;
+    return `₹${Number(amount || 0).toFixed(2)}`;
   }
 
   async function renderReceipt(bill, settings) {
@@ -164,7 +169,7 @@
     ticket.divider();
     ticket.addPair("KOT", `#${kot.number}`, { size: 20, bold: true });
     ticket.addPair("Order", orderLabel, { size: 19 });
-    ticket.addPair("Customer", kot.order.customer || "Walk-in", { size: 19 });
+    ticket.addLine(`Customer: ${kot.order.customer || "Walk-in"}`, { size: 19 });
     ticket.addLine(new Date(kot.createdAt).toLocaleString("en-IN"), { size: 17 });
     if (kot.reprint) ticket.addLine("REPRINT", { size: 20, bold: true, align: "center" });
     ticket.divider();

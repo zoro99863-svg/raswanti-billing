@@ -7,9 +7,9 @@
     "node": ">=22"
   },
   "scripts": {
-    "check": "node --check app.js && node --check thermal-print.js && node scripts/check-static-site.js && node scripts/check-thermal-print.js",
+    "check": "node --check app.js && node --check thermal-print.js && node scripts/check-static-site.js && node scripts/check-android-repositories.js && node scripts/check-thermal-print.js",
     "android:prepare": "node scripts/prepare-android.js",
-    "android:sync": "npm run android:prepare && npx cap sync android",
+    "android:sync": "npm run android:prepare && node scripts/configure-android-repositories.js && npx cap sync android",
     "android:build": "npm run android:sync && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {

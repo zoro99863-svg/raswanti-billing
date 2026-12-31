@@ -33,9 +33,8 @@ jobs:
 
       - name: Prepare Android project
         run: |
-          npm run android:prepare
           npx cap add android
-          npx cap sync android
+          npm run android:sync
 
       - name: Build debug APK
         run: |
