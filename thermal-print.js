@@ -170,6 +170,7 @@
     ticket.addPair("KOT", `#${kot.number}`, { size: 20, bold: true });
     ticket.addPair("Order", orderLabel, { size: 19 });
     ticket.addLine(`Customer: ${kot.order.customer || "Walk-in"}`, { size: 19 });
+    if (kot.order.note) ticket.addLine(`Note: ${kot.order.note}`, { size: 18 });
     ticket.addLine(new Date(kot.createdAt).toLocaleString("en-IN"), { size: 17 });
     if (kot.reprint) ticket.addLine("REPRINT", { size: 20, bold: true, align: "center" });
     ticket.divider();

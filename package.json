@@ -7,21 +7,23 @@
     "node": ">=22"
   },
   "scripts": {
-    "check": "node --check app.js && node --check thermal-print.js && node scripts/check-static-site.js && node scripts/check-android-repositories.js && node scripts/check-thermal-print.js",
+    "check": "node scripts/prepare-qr.js && node --check app.js && node --check order-reporting.js && node --check qr-order.js && node --check qr-print.js && node --check scripts/dev-server.js && node --check thermal-print.js && node scripts/check-static-site.js && node scripts/check-android-repositories.js && node scripts/check-thermal-print.js && node scripts/check-order-reporting.js && node scripts/check-qr-ordering.js",
+    "dev": "node scripts/dev-server.js",
     "android:prepare": "node scripts/prepare-android.js",
     "android:sync": "npm run android:prepare && node scripts/configure-android-repositories.js && npx cap sync android",
     "android:build": "npm run android:sync && cd android && ./gradlew assembleDebug"
   },
   "dependencies": {
-    "@devlas/capacitor-thermal-printer": "0.9.0",
     "@capacitor/android": "8.0.0",
-    "@capacitor/core": "8.0.0"
+    "@capacitor/core": "8.0.0",
+    "@devlas/capacitor-thermal-printer": "0.9.0",
+    "qrcode": "1.5.4"
   },
   "devDependencies": {
     "@capacitor/cli": "8.0.0",
-    "esbuild": "0.25.12",
     "@tesseract.js-data/eng": "1.0.0",
     "@tesseract.js-data/hin": "1.0.0",
+    "esbuild": "0.25.12",
     "tesseract.js": "7.0.0"
   }
 }

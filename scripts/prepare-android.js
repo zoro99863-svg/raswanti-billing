@@ -6,11 +6,18 @@ const esbuild = require("esbuild");
 
 const root = path.resolve(__dirname, "..");
 const output = path.join(root, "dist");
+require("./prepare-qr.js");
 const entries = [
   "index.html",
   "styles.css",
   "app.js",
+  "order-reporting.js",
+  "qr-order.js",
+  "qr-print.js",
+  "qr-code.js",
   "thermal-print.js",
+  "order.html",
+  "print-qrs.html",
   "manifest.webmanifest",
   "sw.js",
   "supabase.sql",

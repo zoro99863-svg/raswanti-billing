@@ -1,12 +1,18 @@
 "use strict";
 
-const CACHE = "raswanti-billing-v20261231usb";
+const CACHE = "raswanti-billing-v20270102qr-menu-v2-alert1";
 const CORE_FILES = [
   "./",
   "./index.html",
   "./styles.css",
   "./app.js",
   "./thermal-print.js",
+  "./order-reporting.js",
+  "./qr-order.js",
+  "./qr-print.js",
+  "./qr-code.js",
+  "./order.html",
+  "./print-qrs.html",
   "./manifest.webmanifest",
   "./assets/raswanti-logo.jpeg",
   "./assets/QR.jpg",

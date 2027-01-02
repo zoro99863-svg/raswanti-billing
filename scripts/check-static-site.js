@@ -8,6 +8,12 @@ const indexPath = path.join(root, "index.html");
 const requiredFiles = [
   "app.js",
   "thermal-print.js",
+  "order-reporting.js",
+  "qr-order.js",
+  "qr-print.js",
+  "qr-code.js",
+  "order.html",
+  "print-qrs.html",
   "styles.css",
   "assets/raswanti-logo.jpeg",
   "manifest.webmanifest",
