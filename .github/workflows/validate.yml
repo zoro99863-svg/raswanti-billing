@@ -19,5 +19,7 @@ jobs:
         uses: actions/setup-node@v7
         with:
           node-version: 24
+      - name: Install Node dependencies
+        run: npm ci
       - name: Validate application and deployment assets
         run: npm run check

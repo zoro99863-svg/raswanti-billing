@@ -29,7 +29,7 @@ jobs:
           java-version: 21
 
       - name: Install Node dependencies
-        run: npm install
+        run: npm ci
 
       - name: Prepare Android project
         run: |
