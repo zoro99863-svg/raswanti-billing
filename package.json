@@ -7,11 +7,11 @@
     "node": ">=22"
   },
   "scripts": {
-    "check": "node scripts/prepare-qr.js && node --check app.js && node --check order-reporting.js && node --check qr-order.js && node --check qr-print.js && node --check scripts/dev-server.js && node --check thermal-print.js && node scripts/check-static-site.js && node scripts/check-android-repositories.js && node scripts/check-thermal-print.js && node scripts/check-order-reporting.js && node scripts/check-qr-ordering.js",
+    "check": "node scripts/prepare-qr.js && node --check app.js && node --check order-reporting.js && node --check qr-order.js && node --check qr-print.js && node --check api/qr/_shared.js && node --check api/qr/config.js && node --check api/qr/menu.js && node --check api/qr/orders.js && node --check \"api/qr/orders/[id]/status.js\" && node --check scripts/dev-server.js && node --check thermal-print.js && node scripts/check-static-site.js && node scripts/check-android-repositories.js && node scripts/check-thermal-print.js && node scripts/check-order-reporting.js && node scripts/check-qr-ordering.js && node scripts/check-qr-api.js",
     "dev": "node scripts/dev-server.js",
     "android:prepare": "node scripts/prepare-android.js",
     "android:sync": "npm run android:prepare && node scripts/configure-android-repositories.js && npx cap sync android",
-    "android:build": "npm run android:sync && cd android && ./gradlew assembleDebug"
+    "android:build": "npm run android:sync && cd android && gradlew.bat assembleDebug"
   },
   "dependencies": {
     "@capacitor/android": "8.7.2",

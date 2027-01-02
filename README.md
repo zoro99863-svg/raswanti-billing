@@ -12,9 +12,13 @@ Open **More → Receipt printer** to set up printing. In the Android APK, connec
 
 On the website, direct USB printing requires HTTPS and a WebUSB-capable browser such as Chrome or Edge. Tap **Connect USB printer** and choose the printer in the browser's device chooser; after setup, bills and kitchen tickets print directly without another chooser prompt. Browser, OS, and printer interfaces can limit USB access; unsupported browsers continue to use the system print dialog. The default is 58 mm paper and normal print darkness; use **Print test** to check the connection and ticket format. Printer settings and authorization are local to that device/browser.
 
-## Table QR ordering preview
+## Table QR ordering
 
-Run `npm install`, then `npm run dev` and open `http://localhost:4173/`. This isolated local preview seeds four tables, generates a unique QR code for each, and provides a customer menu and a staff queue. Guests submit orders for staff review and pay at the counter; accepted orders join the table's running order and can be reviewed before printing a KOT. In **Orders**, tap **Enable sound alerts** and confirm the test chime on the staff device; browser audio requires this one-time user gesture and follows the device's media volume. For phone testing, use the **Phone preview** address shown in More and connect both devices to the same Wi-Fi. **Preview data does not sync to Supabase or the live website.** The development server keeps incoming QR orders in memory, so restarting it clears its pending queue. It has no staff login, so use only on a trusted network and stop it when finished. The QR ordering backend is not production-enabled; secure staff access and a restricted hosted order API are required before deployment.
+The deployed Vercel app and Android staff app use the hosted QR API. In **More → Table QR ordering**, print the QR codes for the four tables. Guests scan a code, add menu items, and submit an order; the staff app must be online and open to receive orders. In **Orders**, tap **Enable sound alerts** and test the chime on the staff device. Android/browser audio requires this user gesture and follows device media volume. Accepted orders join the table's running order for staff review and KOT printing.
+
+For isolated testing, run `npm install`, then `npm run dev` and open `http://localhost:4173/`. This preview uses an in-memory queue and does not sync with production; restarting it clears preview orders.
+
+The hosted QR queue currently has no staff login or rate limiting. Its records use the existing publicly readable/writable Supabase state table, so anyone with the public app/API access may view or change QR orders. Do not include confidential customer information.
 
 The linked PeriPeri 2-inch product listing describes Bluetooth 5.0 and 55–58 mm paper, but does not confirm ESC/POS or Bluetooth SPP compatibility. The app sends 58 mm, 203-dpi ESC/POS raster tickets; compatibility cannot be confirmed until the printer is paired and tested. If it does not appear as a paired SPP or discoverable BLE printer, its Bluetooth protocol may not be compatible.
 
